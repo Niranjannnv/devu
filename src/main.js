@@ -435,6 +435,37 @@ async function start() {
   };
   motionQuery.addEventListener("change", setMotion);
   setMotion();
+
+  // A mouse wheel moves the page in jumps, so the page glides to where the
+  // wheel points. Touch screens keep their own scrolling and stop at each card.
+  const touch = matchMedia("(hover: none) and (pointer: coarse)");
+  let goal = 0;
+  let place = 0;
+  let glide = 0;
+  let glideTime = 0;
+  const glideOn = (now) => {
+    // The keyboard, the scrollbar or a resize moved the page: let it win.
+    if (still || Math.abs(scrollY - place) > 2) return void (glide = 0);
+    const dt = Math.min(0.05, Math.max(0, now - glideTime) / 1000);
+    glideTime = now;
+    place += (goal - place) * (1 - Math.exp(-9 * dt));
+    if (Math.abs(goal - place) < 0.5) place = goal;
+    scrollTo(0, place);
+    glide = place === goal ? 0 : requestAnimationFrame(glideOn);
+  };
+  addEventListener("wheel", (e) => {
+    if (still || touch.matches || e.ctrlKey || e.shiftKey || !e.deltaY || !e.cancelable) return;
+    if (document.documentElement.classList.contains("loading")) return;
+    e.preventDefault();
+    if (!glide) {
+      goal = place = scrollY;
+      glideTime = performance.now();
+      glide = requestAnimationFrame(glideOn);
+    }
+    const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
+    const end = document.documentElement.scrollHeight - innerHeight;
+    goal = Math.min(end, Math.max(0, goal + e.deltaY * unit));
+  }, { passive: false });
   let fetched = 0;
   try {
     await Promise.all([
