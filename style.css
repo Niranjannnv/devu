@@ -100,3 +100,12 @@ button[disabled] { visibility: hidden; }
     text-shadow: 0 0 0.3em rgba(24, 16, 52, 0.85), 0 0 1em rgba(24, 16, 52, 0.7), 0 0 2.4em rgba(24, 16, 52, 0.55);
   }
 }
+
+/* On phones and tablets every swipe stops at the next card. The letter at the end is longer than the screen, so it still scrolls freely. */
+@media (hover: none) and (pointer: coarse) {
+  html:not(.no-webgl) { scroll-snap-type: y mandatory; }
+  html:not(.no-webgl) :is(.stop, .film) { scroll-snap-align: start; scroll-snap-stop: always; }
+  html:not(.no-webgl) .stop:not(.dawn) { height: 100vh; height: 100lvh; }
+  /* The film finishes rising just after its section reaches the top, so it stops a little further in. */
+  html:not(.no-webgl) .film { height: 140vh; height: 140lvh; scroll-margin-block: -20vh; }
+}
