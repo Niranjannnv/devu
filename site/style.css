@@ -1,0 +1,102 @@
+@font-face { font-family: Kalnia; src: url(fonts/kalnia.woff2) format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "Anek Latin"; src: url(fonts/anek-latin.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  --navy: #16234f;
+  --night: #0d1533;
+  --zari: #d9a94a;
+  --beige: #e4d3bc;
+  --cream: #fff3e2;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); }
+body { color: var(--cream); font: 400 1.1875rem/1.5 "Anek Latin", system-ui, sans-serif; overflow-x: hidden; }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; }
+main { position: relative; }
+
+.stop { height: 170vh; }
+.photo { height: 150vh; }
+.dawn { height: auto; padding-top: 45vh; }
+.inner {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: flex; padding: clamp(1.5rem, 5vw, 5rem);
+}
+.photo img { display: none; }
+
+h1, h2 { font-family: Kalnia, Georgia, serif; font-weight: 400; line-height: 1.14; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 4rem); max-width: 13em; }
+h2 { font-size: clamp(1.7rem, 3.1vw, 2.9rem); }
+.copy { text-shadow: 0 0 1.5rem rgb(13 21 51 / .65), 0 1px 3px rgb(13 21 51 / .55); }
+.copy p { margin-top: .8rem; max-width: 34ch; }
+
+.hero .inner { align-items: flex-end; }
+.photo .inner { align-items: center; }
+.photo .copy { width: min(38%, 27rem); }
+.left .copy { margin-left: auto; }
+.midnight .inner { align-items: flex-end; justify-content: center; text-align: center; }
+
+button {
+  margin-top: 1.25rem; padding: .8em 1.5em; min-height: 3rem;
+  font: 600 1.125rem/1.2 "Anek Latin", system-ui, sans-serif;
+  color: var(--navy); background: var(--zari);
+  border: 0; border-radius: 3px; outline: 1px dashed var(--navy); outline-offset: -6px;
+  cursor: pointer; transition: background-color .15s;
+}
+button:hover { background: #ecc26c; }
+button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+button[disabled] { visibility: hidden; }
+
+/* The letter is taller than a phone screen, so it scrolls like an ordinary page. */
+.dawn .inner { position: static; height: auto; flex-direction: column; align-items: center; gap: 30vh; padding-bottom: 20vh; }
+.letter {
+  width: min(100%, 34rem); padding: clamp(1.75rem, 5vw, 3.25rem);
+  color: var(--navy); background: #f1e4d1;
+  outline: 1px dashed #9a7430; outline-offset: -.8rem;
+}
+.letter p { margin-top: 1rem; font-size: 1.25rem; }
+.letter ul { margin-top: 1.25rem; padding-left: 1.2em; font-size: 1.25rem; }
+.letter li + li { margin-top: .75rem; }
+.letter li::marker { color: #9a7430; }
+.letter .from { font-family: Kalnia, Georgia, serif; font-size: 1.4rem; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-aspect-ratio: 1/1) {
+  .inner { padding: 1.25rem max(1.25rem, env(safe-area-inset-right)) calc(1.5rem + env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); }
+  h2 { font-size: clamp(1.5rem, 6.6vw, 2.4rem); }
+  .copy p { margin-top: .5rem; max-width: 38ch; font-size: 1.125rem; line-height: 1.42; }
+  .photo .inner { align-items: flex-end; }
+  .photo .copy { width: 100%; margin: 0; }
+}
+
+/* Without WebGL the photos appear as ordinary pictures. */
+.no-webgl body { background: linear-gradient(var(--navy), var(--night)); }
+.no-webgl #scene { display: none; }
+.no-webgl .stop { height: auto; }
+.no-webgl .inner { position: static; height: auto; min-height: 90vh; gap: 2rem; flex-wrap: wrap; }
+.no-webgl .photo img { display: block; width: min(100%, 26rem); height: auto; border: 10px solid var(--navy); outline: 1px solid var(--zari); }
+
+.film { height: 190vh; }
+.film .inner { position: sticky; top: 0; height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; }
+.film video { display: block; width: min(100%, 27rem, calc(62svh * .8)); height: auto; aspect-ratio: 4 / 5; transform-origin: 50% 100%; box-shadow: 0 30px 80px #060b2099; pointer-events: auto; }
+@media (min-aspect-ratio: 1/1) {
+  .film .inner { grid-template-columns: auto auto; align-items: center; gap: 4rem; text-align: left; }
+  .film video { width: min(34rem, calc(78svh * .8)); }
+}
+/* A soft shade keeps captions readable over the reflections on phones. */
+@media (max-aspect-ratio: 1/1) {
+  .photo .copy { position: relative; }
+  .photo .copy::before { content: ""; position: absolute; inset: -2.5rem -1.25rem -6rem; z-index: -1; background: linear-gradient(transparent, #0b1433b3 28%, #0b1433b3 75%, transparent); }
+  .no-webgl .photo .copy::before { content: none; }
+  #wish { text-shadow: 0 0 .4rem #0b1433, 0 0 1.4rem #0b1433; }
+}
+
+/* On a wide screen the captions sit beside the photo, over the lamps and the sunset, so they need their own shade. */
+@media (min-width: 900px) {
+  .copy h2,
+  .copy p {
+    text-shadow: 0 0 0.3em rgba(24, 16, 52, 0.85), 0 0 1em rgba(24, 16, 52, 0.7), 0 0 2.4em rgba(24, 16, 52, 0.55);
+  }
+}

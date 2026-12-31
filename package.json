@@ -1,0 +1,14 @@
+{
+  "name": "devu-new-year",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=site/main.js && esbuild src/photos-offline.js --bundle --minify --format=iife --loader:.jpg=dataurl --outfile=site/photos.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.2",
+    "@fontsource-variable/kalnia": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
